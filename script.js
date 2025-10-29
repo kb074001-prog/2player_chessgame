@@ -1,831 +1,507 @@
-let main = {
-
-  variables: {
-    turn: 'w',
-    selectedpiece: '',
-    highlighted: [],
-    pieces: {
-      w_king: {
-        position: '5_1',
-        img: '&#9812;',
-        captured: false,
-        moved: false,
-        type: 'w_king'
-        
-      },
-      w_queen: {
-        position: '4_1',
-        img: '&#9813;',
-        captured: false,
-        moved: false,
-        type: 'w_queen'
-      },
-      w_bishop1: {
-        position: '3_1',
-        img: '&#9815;',
-        captured: false,
-        moved: false,
-        type: 'w_bishop'
-      },
-      w_bishop2: {
-        position: '6_1',
-        img: '&#9815;',
-        captured: false,
-        moved: false,
-        type: 'w_bishop'
-      },
-      w_knight1: {
-        position: '2_1',
-        img: '&#9816;',
-        captured: false,
-        moved: false,
-        type: 'w_knight'
-      },
-      w_knight2: {
-        position: '7_1',
-        img: '&#9816;',
-        captured: false,
-        moved: false,
-        type: 'w_knight'
-      },
-      w_rook1: {
-        position: '1_1',
-        img: '&#9814;',
-        captured: false,
-        moved: false,
-        type: 'w_rook'
-      },
-      w_rook2: {
-        position: '8_1',
-        img: '&#9814;',
-        captured: false,
-        moved: false,
-        type: 'w_rook'
-      },
-      w_pawn1: {
-        position: '1_2',
-        img: '&#9817;',
-        captured: false,
-        type: 'w_pawn',
-        moved: false
-      },
-      w_pawn2: {
-        position: '2_2',
-        img: '&#9817;',
-        captured: false,
-        type: 'w_pawn',
-        moved: false
-      },
-      w_pawn3: {
-        position: '3_2',
-        img: '&#9817;',
-        captured: false,
-        type: 'w_pawn',
-        moved: false
-      },
-      w_pawn4: {
-        position: '4_2',
-        img: '&#9817;',
-        captured: false,
-        type: 'w_pawn',
-        moved: false
-      },
-      w_pawn5: {
-        position: '5_2',
-        img: '&#9817;',
-        captured: false,
-        type: 'w_pawn',
-        moved: false
-      },
-      w_pawn6: {
-        position: '6_2',
-        img: '&#9817;',
-        captured: false,
-        type: 'w_pawn',
-        moved: false
-      },
-      w_pawn7: {
-        position: '7_2',
-        img: '&#9817;',
-        captured: false,
-        type: 'w_pawn',
-        moved: false
-      },
-      w_pawn8: {
-        position: '8_2',
-        img: '&#9817;',
-        captured: false,
-        type: 'w_pawn',
-        moved: false
-      },
-
-      b_king: {
-        position: '5_8',
-        img: '&#9818;',
-        captured: false,
-        moved: false,
-        type: 'b_king'
-      },
-      b_queen: {
-        position: '4_8',
-        img: '&#9819;',
-        captured: false,
-        moved: false,
-        type: 'b_queen'
-      },
-      b_bishop1: {
-        position: '3_8',
-        img: '&#9821;',
-        captured: false,
-        moved: false,
-        type: 'b_bishop'
-      },
-      b_bishop2: {
-        position: '6_8',
-        img: '&#9821;',
-        captured: false,
-        moved: false,
-        type: 'b_bishop'
-      },
-      b_knight1: {
-        position: '2_8',
-        img: '&#9822;',
-        captured: false,
-        moved: false,
-        type: 'b_knight'
-      },
-      b_knight2: {
-        position: '7_8',
-        img: '&#9822;',
-        captured: false,
-        moved: false,
-        type: 'b_knight'
-      },
-      b_rook1: {
-        position: '1_8',
-        img: '&#9820;',
-        captured: false,
-        moved: false,
-        type: 'b_rook'
-      },
-      b_rook2: {
-        position: '8_8',
-        img: '&#9820;',
-        captured: false,
-        moved: false,
-        type: 'b_rook'
-      },
-      b_pawn1: {
-        position: '1_7',
-        img: '&#9823;',
-        captured: false,
-        type: 'b_pawn',
-        moved: false
-      },
-      b_pawn2: {
-        position: '2_7',
-        img: '&#9823;',
-        captured: false,
-        type: 'b_pawn',
-        moved: false
-      },
-      b_pawn3: {
-        position: '3_7',
-        img: '&#9823;',
-        captured: false,
-        type: 'b_pawn',
-        moved: false
-      },
-      b_pawn4: {
-        position: '4_7',
-        img: '&#9823;',
-        captured: false,
-        type: 'b_pawn',
-        moved: false
-      },
-      b_pawn5: {
-        position: '5_7',
-        img: '&#9823;',
-        captured: false,
-        type: 'b_pawn',
-        moved: false
-      },
-      b_pawn6: {
-        position: '6_7',
-        img: '&#9823;',
-        captured: false,
-        type: 'b_pawn',
-        moved: false
-      },
-      b_pawn7: {
-        position: '7_7',
-        img: '&#9823;',
-        captured: false,
-        type: 'b_pawn',
-        moved: false
-      },
-      b_pawn8: {
-        position: '8_7',
-        img: '&#9823;',
-        captured: false,
-        type: 'b_pawn',
-        moved: false
-      }
-
-    }
-  },
-
-  methods: {
-    gamesetup: function() {
-      $('.gamecell').attr('chess', 'null');
-      for (let gamepiece in main.variables.pieces) {
-        $('#' + main.variables.pieces[gamepiece].position).html(main.variables.pieces[gamepiece].img);
-        $('#' + main.variables.pieces[gamepiece].position).attr('chess', gamepiece);
-      }
-    },
-
-    moveoptions: function(selectedpiece) {
-
-      let position = { x: '', y: '' };
-      position.x = main.variables.pieces[selectedpiece].position.split('_')[0];
-      position.y = main.variables.pieces[selectedpiece].position.split('_')[1];
-
-      // these options need to be var instead of let
-      var options = []; 
-      var coordinates = [];
-      var startpoint = main.variables.pieces[selectedpiece].position;
-      var c1,c2,c3,c4,c5,c6,c7,c8;
-
-      if (main.variables.highlighted.length != 0) {
-        main.methods.togglehighlight(main.variables.highlighted);
-      }
-
-      switch (main.variables.pieces[selectedpiece].type) {
-        case 'w_king':
-
-          if ($('#6_1').attr('chess') == 'null' && $('#7_1').attr('chess') == 'null' && main.variables.pieces['w_king'].moved == false && main.variables.pieces['w_rook2'].moved == false) {
-            coordinates = [{ x: 1, y: 1 },{ x: 1, y: 0 },{ x: 1, y: -1 },{ x: 0, y: -1 },{ x: -1, y: -1 },{ x: -1, y: 0 },{ x: -1, y: 1 },{ x: 0, y: 1 },{x: 2, y: 0}].map(function(val){
-              return (parseInt(position.x) + parseInt(val.x)) + '_' + (parseInt(position.y) + parseInt(val.y));
-            });
-          } else {
-            coordinates = [{ x: 1, y: 1 },{ x: 1, y: 0 },{ x: 1, y: -1 },{ x: 0, y: -1 },{ x: -1, y: -1 },{ x: -1, y: 0 },{ x: -1, y: 1 },{ x: 0, y: 1 }].map(function(val){
-              return (parseInt(position.x) + parseInt(val.x)) + '_' + (parseInt(position.y) + parseInt(val.y));
-            });
-          }
-
-          options = (main.methods.options(startpoint, coordinates, main.variables.pieces[selectedpiece].type)).slice(0);
-          main.variables.highlighted = options.slice(0);
-          main.methods.togglehighlight(options);
-
-          break;
-        case 'b_king':
-
-        if ($('#6_8').attr('chess') == 'null' && $('#7_8').attr('chess') == 'null' && main.variables.pieces['b_king'].moved == false && main.variables.pieces['b_rook2'].moved == false) {
-          coordinates = [{ x: 1, y: 1 },{ x: 1, y: 0 },{ x: 1, y: -1 },{ x: 0, y: -1 },{ x: -1, y: -1 },{ x: -1, y: 0 },{ x: -1, y: 1 },{ x: 0, y: 1 },{x: 2, y: 0}].map(function(val){
-            return (parseInt(position.x) + parseInt(val.x)) + '_' + (parseInt(position.y) + parseInt(val.y));
-          });
-        } else {
-          coordinates = [{ x: 1, y: 1 },{ x: 1, y: 0 },{ x: 1, y: -1 },{ x: 0, y: -1 },{ x: -1, y: -1 },{ x: -1, y: 0 },{ x: -1, y: 1 },{ x: 0, y: 1 }].map(function(val){
-            return (parseInt(position.x) + parseInt(val.x)) + '_' + (parseInt(position.y) + parseInt(val.y));
-          });
-        }
-        /*
-          coordinates = [{ x: 1, y: 1 },{ x: 1, y: 0 },{ x: 1, y: -1 },{ x: 0, y: -1 },{ x: -1, y: -1 },{ x: -1, y: 0 },{ x: -1, y: 1 },{ x: 0, y: 1 }].map(function(val){
-            return (parseInt(position.x) + parseInt(val.x)) + '_' + (parseInt(position.y) + parseInt(val.y));
-          });
-        */
-          options = (main.methods.options(startpoint, coordinates, main.variables.pieces[selectedpiece].type)).slice(0);
-          main.variables.highlighted = options.slice(0);
-          main.methods.togglehighlight(options);
-
-          break;
-        case 'w_queen':
-
-          c1 = main.methods.w_options(position,[{x: 1, y: 1},{x: 2, y: 2},{x: 3, y: 3},{x: 4, y: 4},{x: 5, y: 5},{x: 6, y: 6},{x: 7, y: 7}]);
-          c2 = main.methods.w_options(position,[{x: 1, y: -1},{x: 2, y: -2},{x: 3, y: -3},{x: 4, y: -4},{x: 5, y: -5},{x: 6, y: -6},{x: 7, y: -7}]);
-          c3 = main.methods.w_options(position,[{x: -1, y: 1},{x: -2, y: 2},{x: -3, y: 3},{x: -4, y: 4},{x: -5, y: 5},{x: -6, y: 6},{x: -7, y: 7}]);
-          c4 = main.methods.w_options(position,[{x: -1, y: -1},{x: -2, y: -2},{x: -3, y: -3},{x: -4, y: -4},{x: -5, y: -5},{x: -6, y: -6},{x: -7, y: -7}]);
-          c5 = main.methods.w_options(position,[{x: 1, y: 0},{x: 2, y: 0},{x: 3, y: 0},{x: 4, y: 0},{x: 5, y: 0},{x: 6, y: 0},{x: 7, y: 0}]);
-          c6 = main.methods.w_options(position,[{x: 0, y: 1},{x: 0, y: 2},{x: 0, y: 3},{x: 0, y: 4},{x: 0, y: 5},{x: 0, y: 6},{x: 0, y: 7}]);
-          c7 = main.methods.w_options(position,[{x: -1, y: 0},{x: -2, y: 0},{x: -3, y: 0},{x: -4, y: 0},{x: -5, y: 0},{x: -6, y: 0},{x: -7, y: 0}]);
-          c8 = main.methods.w_options(position,[{x: 0, y: -1},{x: 0, y: -2},{x: 0, y: -3},{x: 0, y: -4},{x: 0, y: -5},{x: 0, y: -6},{x: 0, y: -7}]);
-
-          coordinates = c1.concat(c2).concat(c3).concat(c4).concat(c5).concat(c6).concat(c7).concat(c8);
-          
-          options = coordinates.slice(0);
-          main.variables.highlighted = options.slice(0);
-          main.methods.togglehighlight(options);
-
-          break;
-        case 'b_queen':
-          
-            c1 = main.methods.b_options(position,[{x: 1, y: 1},{x: 2, y: 2},{x: 3, y: 3},{x: 4, y: 4},{x: 5, y: 5},{x: 6, y: 6},{x: 7, y: 7}]);
-            c2 = main.methods.b_options(position,[{x: 1, y: -1},{x: 2, y: -2},{x: 3, y: -3},{x: 4, y: -4},{x: 5, y: -5},{x: 6, y: -6},{x: 7, y: -7}]);
-            c3 = main.methods.b_options(position,[{x: -1, y: 1},{x: -2, y: 2},{x: -3, y: 3},{x: -4, y: 4},{x: -5, y: 5},{x: -6, y: 6},{x: -7, y: 7}]);
-            c4 = main.methods.b_options(position,[{x: -1, y: -1},{x: -2, y: -2},{x: -3, y: -3},{x: -4, y: -4},{x: -5, y: -5},{x: -6, y: -6},{x: -7, y: -7}]);
-            c5 = main.methods.b_options(position,[{x: 1, y: 0},{x: 2, y: 0},{x: 3, y: 0},{x: 4, y: 0},{x: 5, y: 0},{x: 6, y: 0},{x: 7, y: 0}]);
-            c6 = main.methods.b_options(position,[{x: 0, y: 1},{x: 0, y: 2},{x: 0, y: 3},{x: 0, y: 4},{x: 0, y: 5},{x: 0, y: 6},{x: 0, y: 7}]);
-            c7 = main.methods.b_options(position,[{x: -1, y: 0},{x: -2, y: 0},{x: -3, y: 0},{x: -4, y: 0},{x: -5, y: 0},{x: -6, y: 0},{x: -7, y: 0}]);
-            c8 = main.methods.b_options(position,[{x: 0, y: -1},{x: 0, y: -2},{x: 0, y: -3},{x: 0, y: -4},{x: 0, y: -5},{x: 0, y: -6},{x: 0, y: -7}]);
-  
-            coordinates = c1.concat(c2).concat(c3).concat(c4).concat(c5).concat(c6).concat(c7).concat(c8);
-            
-            options = coordinates.slice(0);
-            main.variables.highlighted = options.slice(0);
-            main.methods.togglehighlight(options);
-  
-            break;
-        
-        case 'w_bishop':
-
-          c1 = main.methods.w_options(position,[{x: 1, y: 1},{x: 2, y: 2},{x: 3, y: 3},{x: 4, y: 4},{x: 5, y: 5},{x: 6, y: 6},{x: 7, y: 7}]);
-          c2 = main.methods.w_options(position,[{x: 1, y: -1},{x: 2, y: -2},{x: 3, y: -3},{x: 4, y: -4},{x: 5, y: -5},{x: 6, y: -6},{x: 7, y: -7}]);
-          c3 = main.methods.w_options(position,[{x: -1, y: 1},{x: -2, y: 2},{x: -3, y: 3},{x: -4, y: 4},{x: -5, y: 5},{x: -6, y: 6},{x: -7, y: 7}]);
-          c4 = main.methods.w_options(position,[{x: -1, y: -1},{x: -2, y: -2},{x: -3, y: -3},{x: -4, y: -4},{x: -5, y: -5},{x: -6, y: -6},{x: -7, y: -7}]);
-
-          coordinates = c1.concat(c2).concat(c3).concat(c4);
-
-          options = coordinates.slice(0);
-          main.variables.highlighted = options.slice(0);
-          main.methods.togglehighlight(options);
-
-          break;
-        
-        case 'b_bishop':
-
-          c1 = main.methods.b_options(position,[{x: 1, y: 1},{x: 2, y: 2},{x: 3, y: 3},{x: 4, y: 4},{x: 5, y: 5},{x: 6, y: 6},{x: 7, y: 7}]);
-          c2 = main.methods.b_options(position,[{x: 1, y: -1},{x: 2, y: -2},{x: 3, y: -3},{x: 4, y: -4},{x: 5, y: -5},{x: 6, y: -6},{x: 7, y: -7}]);
-          c3 = main.methods.b_options(position,[{x: -1, y: 1},{x: -2, y: 2},{x: -3, y: 3},{x: -4, y: 4},{x: -5, y: 5},{x: -6, y: 6},{x: -7, y: 7}]);
-          c4 = main.methods.b_options(position,[{x: -1, y: -1},{x: -2, y: -2},{x: -3, y: -3},{x: -4, y: -4},{x: -5, y: -5},{x: -6, y: -6},{x: -7, y: -7}]);
-
-          coordinates = c1.concat(c2).concat(c3).concat(c4);
-
-          options = coordinates.slice(0);
-          main.variables.highlighted = options.slice(0);
-          main.methods.togglehighlight(options);
-          break;
-        case 'w_knight':
-
-          coordinates = [{ x: -1, y: 2 },{ x: 1, y: 2 },{ x: 1, y: -2 },{ x: -1, y: -2 },{ x: 2, y: 1 },{ x: 2, y: -1 },{ x: -2, y: -1 },{ x: -2, y: 1 }].map(function(val){
-            return (parseInt(position.x) + parseInt(val.x)) + '_' + (parseInt(position.y) + parseInt(val.y));
-          });
-
-          options = (main.methods.options(startpoint, coordinates, main.variables.pieces[selectedpiece].type)).slice(0);
-          main.variables.highlighted = options.slice(0);
-          main.methods.togglehighlight(options);
-
-          break;
-        case 'b_knight':
-
-          coordinates = [{ x: -1, y: 2 },{ x: 1, y: 2 },{ x: 1, y: -2 },{ x: -1, y: -2 },{ x: 2, y: 1 },{ x: 2, y: -1 },{ x: -2, y: -1 },{ x: -2, y: 1 }].map(function(val){
-            return (parseInt(position.x) + parseInt(val.x)) + '_' + (parseInt(position.y) + parseInt(val.y));
-          });
-
-          options = (main.methods.options(startpoint, coordinates, main.variables.pieces[selectedpiece].type)).slice(0);
-          main.variables.highlighted = options.slice(0);
-          main.methods.togglehighlight(options);
-
-          break;
-        case 'w_rook':
-
-          c1 = main.methods.w_options(position,[{x: 1, y: 0},{x: 2, y: 0},{x: 3, y: 0},{x: 4, y: 0},{x: 5, y: 0},{x: 6, y: 0},{x: 7, y: 0}]);
-          c2 = main.methods.w_options(position,[{x: 0, y: 1},{x: 0, y: 2},{x: 0, y: 3},{x: 0, y: 4},{x: 0, y: 5},{x: 0, y: 6},{x: 0, y: 7}]);
-          c3 = main.methods.w_options(position,[{x: -1, y: 0},{x: -2, y: 0},{x: -3, y: 0},{x: -4, y: 0},{x: -5, y: 0},{x: -6, y: 0},{x: -7, y: 0}]);
-          c4 = main.methods.w_options(position,[{x: 0, y: -1},{x: 0, y: -2},{x: 0, y: -3},{x: 0, y: -4},{x: 0, y: -5},{x: 0, y: -6},{x: 0, y: -7}]);
-
-          coordinates = c1.concat(c2).concat(c3).concat(c4);
-
-          options = coordinates.slice(0);
-          main.variables.highlighted = options.slice(0);
-          main.methods.togglehighlight(options);
-          
-          break;
-        case 'b_rook':
-        
-          c1 = main.methods.b_options(position,[{x: 1, y: 0},{x: 2, y: 0},{x: 3, y: 0},{x: 4, y: 0},{x: 5, y: 0},{x: 6, y: 0},{x: 7, y: 0}]);
-          c2 = main.methods.b_options(position,[{x: 0, y: 1},{x: 0, y: 2},{x: 0, y: 3},{x: 0, y: 4},{x: 0, y: 5},{x: 0, y: 6},{x: 0, y: 7}]);
-          c3 = main.methods.b_options(position,[{x: -1, y: 0},{x: -2, y: 0},{x: -3, y: 0},{x: -4, y: 0},{x: -5, y: 0},{x: -6, y: 0},{x: -7, y: 0}]);
-          c4 = main.methods.b_options(position,[{x: 0, y: -1},{x: 0, y: -2},{x: 0, y: -3},{x: 0, y: -4},{x: 0, y: -5},{x: 0, y: -6},{x: 0, y: -7}]);
-
-          coordinates = c1.concat(c2).concat(c3).concat(c4);
-
-          options = coordinates.slice(0);
-          main.variables.highlighted = options.slice(0);
-          main.methods.togglehighlight(options);
-          
-          break;
-        case 'w_pawn':
-
-          if (main.variables.pieces[selectedpiece].moved == false) {
-
-            coordinates = [{ x: 0, y: 1 },{ x: 0, y: 2 },{ x: 1, y: 1 },{ x: -1, y: 1 }].map(function(val){
-              return (parseInt(position.x) + parseInt(val.x)) + '_' + (parseInt(position.y) + parseInt(val.y));
-            });
-
-          }
-          else if (main.variables.pieces[selectedpiece].moved == true) {
-
-            coordinates = [{ x: 0, y: 1 },{ x: 1, y: 1 },{ x: -1, y: 1 }].map(function(val){
-              return (parseInt(position.x) + parseInt(val.x)) + '_' + (parseInt(position.y) + parseInt(val.y));
-            });
-
-          }
-
-          options = (main.methods.options(startpoint, coordinates, main.variables.pieces[selectedpiece].type)).slice(0);
-          main.variables.highlighted = options.slice(0);
-          main.methods.togglehighlight(options);
-
-          break;
-
-        case 'b_pawn':
-
-          // calculate pawn options
-          if (main.variables.pieces[selectedpiece].moved == false) {
-
-            coordinates = [{ x: 0, y: -1 },{ x: 0, y: -2 },{ x: 1, y: -1 },{ x: -1, y: -1 }].map(function(val){
-              return (parseInt(position.x) + parseInt(val.x)) + '_' + (parseInt(position.y) + parseInt(val.y));
-            });
-
-          }
-          else if (main.variables.pieces[selectedpiece].moved == true) {
-
-            coordinates = [{ x: 0, y: -1 },{ x: 1, y: -1 },{ x: -1, y: -1 }].map(function(val){
-              return (parseInt(position.x) + parseInt(val.x)) + '_' + (parseInt(position.y) + parseInt(val.y));
-            });
-
-          }
-
-          options = (main.methods.options(startpoint, coordinates, main.variables.pieces[selectedpiece].type)).slice(0);
-          main.variables.highlighted = options.slice(0);
-          main.methods.togglehighlight(options);
-
-          break;
-
-      }
-    },
-
-    options: function(startpoint, coordinates, piecetype) { // first check if any of the possible coordinates is out of bounds;
-        
-      coordinates = coordinates.filter(val => {
-        let pos = { x: 0, y: 0 };
-        pos.x = parseInt(val.split('_')[0]);
-        pos.y = parseInt(val.split('_')[1]);
-
-        if (!(pos.x < 1) && !(pos.x > 8) && !(pos.y < 1) && !(pos.y > 8)) { // if it is not out of bounds, return the coordinate;
-          return val;
-        }
-      });
-
-      switch (piecetype) {
-
-        case 'w_king':
-
-          coordinates = coordinates.filter(val => {
-            return ($('#' + val).attr('chess') == 'null' || ($('#' + val).attr('chess')).slice(0,1) == 'b');
-          });
-
-          break;
-        case 'b_king':
-        
-          coordinates = coordinates.filter(val => {
-            return ($('#' + val).attr('chess') == 'null' || ($('#' + val).attr('chess')).slice(0,1) == 'w');
-          });
-
-          break;
-        case 'w_knight':
-
-          coordinates = coordinates.filter(val => {
-            return ($('#' + val).attr('chess') == 'null' || ($('#' + val).attr('chess')).slice(0,1) == 'b');
-          });
-
-          break;
-
-        case 'b_knight':
-
-          coordinates = coordinates.filter(val => {
-            return ($('#' + val).attr('chess') == 'null' || ($('#' + val).attr('chess')).slice(0,1) == 'w');
-          });
-
-          break;
-
-        case 'w_pawn':
-
-            coordinates = coordinates.filter(val => {
-              let sp = { x: 0, y: 0 };
-              let coordinate = val.split('_');
-
-              sp.x = startpoint.split('_')[0];
-              sp.y = startpoint.split('_')[1];
-              
-              if (coordinate[0] < sp.x || coordinate[0] > sp.x){ // if the coordinate is on either side of the center, check if it has an opponent piece on it;
-                return ($('#' + val).attr('chess') != 'null' && ($('#' + val).attr('chess')).slice(0,1) == 'b'); // return coordinates with opponent pieces on them
-              } else { // else if the coordinate is in the center;
-                if (coordinate[1] == (parseInt(sp.y) + 2) && $('#' + sp.x + '_' + (parseInt(sp.y) + 1)).attr('chess') != 'null'){
-                  // do nothing if this is the pawns first move, and there is a piece in front of the 2nd coordinate;
-                } else {
-                  return ($('#' + val).attr('chess') == 'null'); // otherwise return the coordinate if there is no chess piece on it;
-                }
-              }
-                          
-            });
-         
-          break;
-
-        case 'b_pawn':
-
-          coordinates = coordinates.filter(val => {
-            let sp = { x: 0, y: 0 };
-            let coordinate = val.split('_');
-
-            sp.x = startpoint.split('_')[0];
-            sp.y = startpoint.split('_')[1];
-            
-            if (coordinate[0] < sp.x || coordinate[0] > sp.x){ // if the coordinate is on either side of the center, check if it has an opponent piece on it;
-              return ($('#' + val).attr('chess') != 'null' && ($('#' + val).attr('chess')).slice(0,1) == 'w'); // return coordinates with opponent pieces on them
-            } else { // else if the coordinate is in the center;
-              if (coordinate[1] == (parseInt(sp.y) - 2) && $('#' + sp.x + '_' + (parseInt(sp.y) - 1)).attr('chess') != 'null'){
-                // do nothing if this is the pawns first move, and there is a piece in front of the 2nd coordinate;
-              } else {
-                return ($('#' + val).attr('chess') == 'null'); // otherwise return the coordinate if there is no chess piece on it;
-              }
-            }
-          });
-
-          break;
-      }      
-
-      return coordinates;
-    },
-
-    w_options: function (position,coordinates) {
-      
-      let flag = false;
-      
-      coordinates = coordinates.map(function(val){ // convert the x,y into actual grid id coordinates;
-          return (parseInt(position.x) + parseInt(val.x)) + '_' + (parseInt(position.y) + parseInt(val.y));
-        }).filter(val => {
-          let pos = { x: 0, y: 0 };
-          pos.x = parseInt(val.split('_')[0]);
-          pos.y = parseInt(val.split('_')[1]);
-  
-          if (!(pos.x < 1) && !(pos.x > 8) && !(pos.y < 1) && !(pos.y > 8)) { // if it is not out of bounds, return the coordinate;
-            return val;
-          }
-        }).filter(val => { // algorithm to determine line-of-sight movement options for bishop/rook/queen;
-          if (flag == false){
-            if ($('#' + val).attr('chess') == 'null'){
-              console.log(val)
-              return val;
-            } else if (($('#' + val).attr('chess')).slice(0,1) == 'b') {
-              flag = true;
-              console.log(val)
-              return val;
-            } else if (($('#' + val).attr('chess')).slice(0,1) == 'w') {
-              console.log(val+'-3')
-              flag = true;
-            }
-          }
-        });
-
-      return coordinates;
-      
-    },
-
-    b_options: function (position,coordinates) {
-      
-      let flag = false;
-      
-      coordinates = coordinates.map(function(val){ // convert the x,y into actual grid id coordinates;
-          return (parseInt(position.x) + parseInt(val.x)) + '_' + (parseInt(position.y) + parseInt(val.y));
-        }).filter(val => {
-          let pos = { x: 0, y: 0 };
-          pos.x = parseInt(val.split('_')[0]);
-          pos.y = parseInt(val.split('_')[1]);
-  
-          if (!(pos.x < 1) && !(pos.x > 8) && !(pos.y < 1) && !(pos.y > 8)) { // if it is not out of bounds, return the coordinate;
-            return val;
-          }
-        }).filter(val => { // algorithm to determine line-of-sight movement options for bishop/rook/queen;
-          if (flag == false){
-            if ($('#' + val).attr('chess') == 'null'){
-              return val;
-            } else if (($('#' + val).attr('chess')).slice(0,1) == 'w') {
-              flag = true;
-              return val;
-            } else if (($('#' + val).attr('chess')).slice(0,1) == 'b') {
-              flag = true;
-            }
-          }
-        });
-
-      return coordinates;
-      
-    },
-
-    capture: function (target) {
-      let selectedpiece = {
-        name: $('#' + main.variables.selectedpiece).attr('chess'),
-        id: main.variables.selectedpiece
-      };
-
-      
-        //new cell
-        $('#' + target.id).html(main.variables.pieces[selectedpiece.name].img);
-        $('#' + target.id).attr('chess',selectedpiece.name);
-        //old cell
-        $('#' + selectedpiece.id).html('');
-        $('#' + selectedpiece.id).attr('chess','null');
-        //moved piece
-        main.variables.pieces[selectedpiece.name].position = target.id;
-        main.variables.pieces[selectedpiece.name].moved = true;
-        // captured piece
-        main.variables.pieces[target.name].captured = true;
-    },
-
-    move: function (target) {
-
-      let selectedpiece = $('#' + main.variables.selectedpiece).attr('chess');
-
-      // new cell
-      $('#' + target.id).html(main.variables.pieces[selectedpiece].img);
-      $('#' + target.id).attr('chess',selectedpiece);
-      // old cell
-      $('#' + main.variables.selectedpiece).html('');
-      $('#' + main.variables.selectedpiece).attr('chess','null');
-      main.variables.pieces[selectedpiece].position = target.id;
-      main.variables.pieces[selectedpiece].moved = true;
-    },
-
-    endturn: function(){
-
-      if (main.variables.turn == 'w') {
-        main.variables.turn = 'b';
-        
-        // toggle highlighted coordinates
-        main.methods.togglehighlight(main.variables.highlighted);
-        main.variables.highlighted.length = 0;
-        // set the selected piece to '' again
-        main.variables.selectedpiece = '';
-
-        $('#turn').html("It's Blacks Turn");
-
-        $('#turn').addClass('turnhighlight');
-        window.setTimeout(function(){
-          $('#turn').removeClass('turnhighlight');
-        }, 1500);
-
-      } else if (main.variables.turn = 'b'){
-        main.variables.turn = 'w';
-
-        // toggle highlighted coordinates
-        main.methods.togglehighlight(main.variables.highlighted);
-        main.variables.highlighted.length = 0;
-        // set the selected piece to '' again
-        main.variables.selectedpiece = '';
-
-        $('#turn').html("It's Whites Turn");
-
-        $('#turn').addClass('turnhighlight');
-        window.setTimeout(function(){
-          $('#turn').removeClass('turnhighlight');
-        }, 1500);
-
-      }
-
-    },
-
-    togglehighlight: function(options) {
-      options.forEach(function(element, index, array) {
-        $('#' + element).toggleClass("green shake-little neongreen_txt");
-      });
-    },
-
+(() => {
+  const boardEl = document.getElementById('chessboard');
+  const statusEl = document.getElementById('status');
+  const resetBtn = document.getElementById('resetBtn');
+  const UNICODE = {
+    p: { w: '\u2659', b: '\u265F' },
+    r: { w: '\u2656', b: '\u265C' },
+    n: { w: '\u2658', b: '\u265E' },
+    b: { w: '\u2657', b: '\u265D' },
+    q: { w: '\u2655', b: '\u265B' },
+    k: { w: '\u2654', b: '\u265A' }
+  };
+  let board = createEmptyBoard(); 
+  let turn = 'w'; 
+  let selected = null; 
+  let legalMovesCache = []; 
+  let lastMove = null; 
+  let enPassantTarget = null; 
+  let halfmoveClock = 0; 
+  let fullmoveNumber = 1;
+  let castling = {
+    w: { kingMoved: false, rookA: false, rookH: false },
+    b: { kingMoved: false, rookA: false, rookH: false }
+  };
+  let squares = []; 
+  function createEmptyBoard() {
+    return Array.from({length:8}, () => Array(8).fill(null));
   }
-};
+  function coordToAlgebraic(r,c){
+    const file = String.fromCharCode('a'.charCodeAt(0) + c);
+    const rank = 8 - r;
+    return file + rank;
+  }
+  function isInBoard(r,c){ return r>=0 && r<8 && c>=0 && c<8; }
 
-$(document).ready(function() {
-  main.methods.gamesetup();
-
-  $('.gamecell').click(function(e) {
-
-    var selectedpiece = {
-      name: '',
-      id: main.variables.selectedpiece
+  function piece(type, color){
+    return { type, color, hasMoved: false };
+  }
+  function resetGame(){
+    board = createEmptyBoard();
+    board[0] = [
+      piece('r','b'), piece('n','b'), piece('b','b'), piece('q','b'),
+      piece('k','b'), piece('b','b'), piece('n','b'), piece('r','b')
+    ];
+    for(let c=0;c<8;c++) board[1][c] = piece('p','b');
+    for(let r=2;r<=5;r++) for(let c=0;c<8;c++) board[r][c] = null;
+    for(let c=0;c<8;c++) board[6][c] = piece('p','w');
+    board[7] = [
+      piece('r','w'), piece('n','w'), piece('b','w'), piece('q','w'),
+      piece('k','w'), piece('b','w'), piece('n','w'), piece('r','w')
+    ];
+    turn = 'w';
+    selected = null;
+    legalMovesCache = [];
+    lastMove = null;
+    enPassantTarget = null;
+    halfmoveClock = 0;
+    fullmoveNumber = 1;
+    castling = {
+      w: { kingMoved: false, rookA: false, rookH: false },
+      b: { kingMoved: false, rookA: false, rookH: false }
     };
-
-    if (main.variables.selectedpiece == ''){
-      selectedpiece.name = $('#' + e.target.id).attr('chess');
-    } else {
-      selectedpiece.name = $('#' + main.variables.selectedpiece).attr('chess');
+    render();
+    updateStatus();
+  }
+  function buildBoardDom(){
+    boardEl.innerHTML = '';
+    squares = [];
+    for(let r=0;r<8;r++){
+      for(let c=0;c<8;c++){
+        const sq = document.createElement('div');
+        sq.classList.add('square');
+        sq.dataset.r = r;
+        sq.dataset.c = c;
+        if ((r + c) % 2 === 0) sq.classList.add('black'); else sq.classList.add('white');
+        const coord = document.createElement('span');
+        coord.classList.add('coord');
+        coord.textContent = coordToAlgebraic(r,c);
+        sq.appendChild(coord);
+        sq.addEventListener('click', () => onSquareClick(r,c));
+        boardEl.appendChild(sq);
+        squares.push(sq);
+      }
     }
-
-    var target = {
-      name: $(this).attr('chess'),
-      id: e.target.id
-    };
-
-    if (main.variables.selectedpiece == '' && target.name.slice(0,1) == main.variables.turn) { // show options
-
-      // moveoptions
-      main.variables.selectedpiece = e.target.id;
-      main.methods.moveoptions($(this).attr('chess'));
-
-    } else if (main.variables.selectedpiece !='' && target.name == 'null') { // move selected piece piece
-
-      if (selectedpiece.name == 'w_king' || selectedpiece.name == 'b_king'){
-        
-        let t0 = (selectedpiece.name = 'w_king');
-        let t1 = (selectedpiece.name = 'b_king');
-        let t2 = (main.variables.pieces[selectedpiece.name].moved == false);
-        let t3 = (main.variables.pieces['b_rook2'].moved == false);
-        let t4 = (main.variables.pieces['w_rook2'].moved == false);
-        let t5 = (target.id == '7_8');
-        let t6 = (target.id == '7_1');
-  
-        if (t0 && t2 && t4 &&t6){ // castle w_king
-  
-          let k_position = '5_1';
-          let k_target = '7_1';
-          let r_position = '8_1';
-          let r_target = '6_1';
-  
-          main.variables.pieces['w_king'].position = '7_1';
-          main.variables.pieces['w_king'].moved = true;
-          $('#'+k_position).html('');
-          $('#'+k_position).attr('chess','null');
-          $('#'+k_target).html(main.variables.pieces['w_king'].img);
-          $('#'+k_target).attr('chess','w_king');
-  
-          main.variables.pieces['w_rook2'].position = '6_1';
-          main.variables.pieces['w_rook2'].moved = true;
-          $('#'+r_position).html('');
-          $('#'+r_position).attr('chess','null');
-          $('#'+r_target).html(main.variables.pieces['w_rook2'].img);
-          $('#'+r_target).attr('chess','w_rook2');
-  
-          main.methods.endturn();
-  
-        } else if (t1 && t2 && t3 && t5){ // castle b_king
-  
-          let k_position = '5_8';
-          let k_target = '7_8';
-          let r_position = '8_8';
-          let r_target = '6_8';
-  
-          // w_king
-          main.variables.pieces['b_king'].position = '7_8';
-          main.variables.pieces['b_king'].moved = true;
-          $('#'+k_position).html('');
-          $('#'+k_position).attr('chess','null');
-          $('#'+k_target).html(main.variables.pieces['b_king'].img);
-          $('#'+k_target).attr('chess','b_king');
-  
-          main.variables.pieces['b_rook2'].position = '6_8';
-          main.variables.pieces['b_rook2'].moved = true;
-          $('#'+r_position).html('');
-          $('#'+r_position).attr('chess','null');
-          $('#'+r_target).html(main.variables.pieces['b_rook2'].img);
-          $('#'+r_target).attr('chess','b_rook2');
-  
-          main.methods.endturn();
-          
-        } else { // move selectedpiece
-          main.methods.move(target);
-          main.methods.endturn();
+  }
+  function render(){
+    for(let r=0;r<8;r++){
+      for(let c=0;c<8;c++){
+        const sq = squares[r*8 + c];
+        sq.classList.remove('selected','legal','last-move','check-king');
+        const prevPiece = sq.querySelector('.piece');
+        if(prevPiece) prevPiece.remove();
+        const p = board[r][c];
+        if(p){
+          const pspan = document.createElement('div');
+          pspan.className = 'piece';
+          pspan.style.pointerEvents = 'none';
+          pspan.textContent = UNICODE[p.type][p.color];
+          sq.insertBefore(pspan, sq.firstChild);
         }
-  
-      } else { // else if selecedpiece.name is not white/black king than move
-
-        main.methods.move(target);
-        main.methods.endturn();
-
       }
-        
-    } else if (main.variables.selectedpiece !='' && target.name != 'null' && target.id != selectedpiece.id && selectedpiece.name.slice(0,1) != target.name.slice(0,1)){ // capture a piece
-      
-      if (selectedpiece.id != target.id && main.variables.highlighted.indexOf(target.id) != (-1)) { // if it's not trying to capture pieces not in its movement range
-        
-        // capture
-        main.methods.capture(target)
-        main.methods.endturn();
-        
+    }
+    if(lastMove){
+      const fromSq = squares[lastMove.from.r*8 + lastMove.from.c];
+      const toSq = squares[lastMove.to.r*8 + lastMove.to.c];
+      fromSq.classList.add('last-move');
+      toSq.classList.add('last-move');
+    }
+    const inCheckColor = checkColorInCheck();
+    if(inCheckColor){
+      const kingPos = findKing(inCheckColor);
+      if(kingPos) squares[kingPos.r*8 + kingPos.c].classList.add('check-king');
+    }
+  }
+  function updateStatus(msg){
+    if(msg){
+      statusEl.textContent = msg;
+      return;
+    }
+    const player = turn === 'w' ? 'White' : 'Black';
+    const inCheckColor = checkColorInCheck();
+    if(inCheckColor === turn){
+      statusEl.textContent = `${player} to move — you are in check`;
+    } else {
+      statusEl.textContent = `${player} to move`;
+    }
+  }
+  function findKing(color){
+    for(let r=0;r<8;r++) for(let c=0;c<8;c++){
+      const p = board[r][c];
+      if(p && p.type === 'k' && p.color === color) return {r,c};
+    }
+    return null;
+  }
+  function onSquareClick(r,c){
+    const p = board[r][c];
+    if(!selected){
+      if(p && p.color === turn){
+        selectSquare(r,c);
+      } else {
       }
-
-    } else if (main.variables.selectedpiece !='' && target.name != 'null' && target.id != selectedpiece.id && selectedpiece.name.slice(0,1) == target.name.slice(0,1)){ // toggle move options
-
-      // toggle
-      main.methods.togglehighlight(main.variables.highlighted);
-      main.variables.highlighted.length = 0;
-
-      main.variables.selectedpiece = target.id;
-      main.methods.moveoptions(target.name);
-
+    } else {
+      if(selected.r === r && selected.c === c){
+        clearSelection();
+        return;
+      }
+      const isLegal = legalMovesCache.some(m => m.r === r && m.c === c);
+      if(isLegal){
+        doMove(selected, {r,c});
+        clearSelection();
+      } else {
+        if(p && p.color === turn){
+          selectSquare(r,c);
+        } else {
+        }
+      }
+    }
+  }
+  function clearSelection(){
+    selected = null;
+    legalMovesCache = [];
+    squares.forEach(sq => { sq.classList.remove('selected','legal'); });
+  }
+  function selectSquare(r,c){
+    clearSelection();
+    selected = {r,c};
+    const sq = squares[r*8 + c];
+    sq.classList.add('selected');
+    legalMovesCache = computeLegalMoves(r,c);
+    legalMovesCache.forEach(m => {
+      squares[m.r*8 + m.c].classList.add('legal');
+    });
+  }
+  function doMove(from, to){
+    const moving = board[from.r][from.c];
+    if(!moving) return;
+    const backup = {
+      boardFrom: board[from.r][from.c],
+      boardTo: board[to.r][to.c],
+      enPassantTarget: enPassantTarget ? {...enPassantTarget} : null,
+      castling: JSON.parse(JSON.stringify(castling)),
+      lastMove: lastMove ? {...lastMove} : null,
+      halfmoveClock, fullmoveNumber
+    };
+    let captured = null;
+    if(moving.type === 'p' && enPassantTarget && to.r === enPassantTarget.r && to.c === enPassantTarget.c){
+      const capRow = (moving.color === 'w') ? to.r + 1 : to.r - 1;
+      captured = board[capRow][to.c];
+      board[capRow][to.c] = null;
+    } else {
+      captured = board[to.r][to.c];
+    }
+    board[to.r][to.c] = moving;
+    board[from.r][from.c] = null;
+    if(!moving.hasMoved) moving.hasMoved = true;
+    if(moving.type === 'k'){
+      castling[moving.color].kingMoved = true;
+      if(Math.abs(to.c - from.c) === 2){
+        if(to.c === 6){ 
+          const rookFromC = 7, rookToC = 5;
+          const rr = from.r;
+          board[rr][rookToC] = board[rr][rookFromC];
+          board[rr][rookFromC] = null;
+          if(board[rr][rookToC]) board[rr][rookToC].hasMoved = true;
+        } else if(to.c === 2){ 
+          const rookFromC = 0, rookToC = 3;
+          const rr = from.r;
+          board[rr][rookToC] = board[rr][rookFromC];
+          board[rr][rookFromC] = null;
+          if(board[rr][rookToC]) board[rr][rookToC].hasMoved = true;
+        }
+      }
+    }
+    if(moving.type === 'r'){
+      if(moving.color === 'w'){
+        if(from.r === 7 && from.c === 0) castling.w.rookA = true;
+        if(from.r === 7 && from.c === 7) castling.w.rookH = true;
+      } else {
+        if(from.r === 0 && from.c === 0) castling.b.rookA = true;
+        if(from.r === 0 && from.c === 7) castling.b.rookH = true;
+      }
+    }
+    if(captured && captured.type === 'r'){
+      if(captured.color === 'w'){
+        if(to.r === 7 && to.c === 0) castling.w.rookA = true;
+        if(to.r === 7 && to.c === 7) castling.w.rookH = true;
+      } else {
+        if(to.r === 0 && to.c === 0) castling.b.rookA = true;
+        if(to.r === 0 && to.c === 7) castling.b.rookH = true;
+      }
+    }
+    if(moving.type === 'p' && Math.abs(to.r - from.r) === 2){
+      const passedR = (from.r + to.r) / 2;
+      enPassantTarget = { r: passedR, c: from.c };
+    } else {
+      enPassantTarget = null;
+    }
+    if(moving.type === 'p' && (to.r === 0 || to.r === 7)){
+      let choice = prompt("Pawn promotion! Enter 'q' for queen, 'r' rook, 'b' bishop, 'n' knight. Default: q", "q");
+      if(!choice) choice = 'q';
+      choice = choice.toLowerCase();
+      if(!['q','r','b','n'].includes(choice)) choice = 'q';
+      moving.type = choice;
+    }
+    lastMove = { from: {...from}, to: {...to}, piece: moving, captured };
+    if(moving.type === 'p' || captured) halfmoveClock = 0; else halfmoveClock++;
+    if(turn === 'b') fullmoveNumber++;
+    if(isColorInCheck(moving.color)){
+      board[from.r][from.c] = backup.boardFrom;
+      board[to.r][to.c] = backup.boardTo;
+      enPassantTarget = backup.enPassantTarget;
+      castling = backup.castling;
+      lastMove = backup.lastMove;
+      halfmoveClock = backup.halfmoveClock;
+      fullmoveNumber = backup.fullmoveNumber;
+      alert('Illegal move: cannot leave your king in check.');
+      render();
+      return;
+    }
+    turn = (turn === 'w') ? 'b' : 'w';
+    const opponent = turn;
+    const opponentHasMoves = anyLegalMoves(opponent);
+    if(!opponentHasMoves){
+      if(isColorInCheck(opponent)){
+        updateStatus();
+        render();
+        setTimeout(() => alert((opponent === 'w' ? 'White' : 'Black') + ' is checkmated. ' + (moving.color === 'w' ? 'White' : 'Black') + ' wins!'), 50);
+        updateStatus((turn === 'w' ? 'White' : 'Black') + ' is checkmated');
+        return;
+      } else {
+        updateStatus('Stalemate — draw');
+        render();
+        setTimeout(() => alert('Stalemate — draw'), 50);
+        return;
+      }
+    }
+    render();
+    updateStatus();
+  }
+  function computeLegalMoves(r,c){
+    const p = board[r][c];
+    if(!p) return [];
+    const raw = generateMoves(r,c,p);
+    const legal = [];
+    for(const mv of raw){
+      const copy = deepCopyBoard(board);
+      const moving = copy[r][c];
+      let capturedSquare = null;
+      if(moving.type === 'p' && enPassantTarget && mv.r === enPassantTarget.r && mv.c === enPassantTarget.c && !copy[mv.r][mv.c]){
+        const capRow = (moving.color === 'w') ? mv.r + 1 : mv.r - 1;
+        capturedSquare = {r:capRow, c:mv.c, piece: copy[capRow][mv.c]};
+        copy[capRow][mv.c] = null;
+      } else {
+        capturedSquare = {r:mv.r, c:mv.c, piece: copy[mv.r][mv.c]};
+      }
+      copy[mv.r][mv.c] = moving;
+      copy[r][c] = null;
+      if(moving.type === 'k' && Math.abs(mv.c - c) === 2){
+        if(mv.c === 6){
+          copy[r][5] = copy[r][7];
+          copy[r][7] = null;
+        } else if(mv.c === 2){
+          copy[r][3] = copy[r][0];
+          copy[r][0] = null;
+        }
+      }
+      let savedType = moving.type;
+      if(moving.type === 'p' && (mv.r === 0 || mv.r === 7)){
+        moving.type = 'q';
+      }
+      const inCheck = isColorInCheckOnBoard(copy, p.color);
+      moving.type = savedType;
+      if(!inCheck) legal.push(mv);
+    }
+    return legal;
+  }
+  function generateMoves(r,c,p){
+    const moves = [];
+    const color = p.color;
+    const dir = (color === 'w') ? -1 : 1;
+    if(p.type === 'p'){
+      const r1 = r + dir;
+      if(isInBoard(r1,c) && !board[r1][c]){
+        moves.push({r:r1,c});
+        const startRow = (color==='w') ? 6 : 1;
+        const r2 = r + 2*dir;
+        if(r === startRow && !board[r2][c]) moves.push({r:r2,c});
+      }
+      for(const dc of [-1,1]){
+        const rc = r + dir, cc = c + dc;
+        if(isInBoard(rc,cc)){
+          const target = board[rc][cc];
+          if(target && target.color !== color) moves.push({r:rc,c:cc});
+        }
+      }
+      if(enPassantTarget){
+        if(Math.abs(enPassantTarget.c - c) === 1 && enPassantTarget.r === r + dir){
+          moves.push({r: enPassantTarget.r, c: enPassantTarget.c});
+        }
+      }
+    }
+    if(p.type === 'n'){
+      const steps = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+      for(const s of steps){
+        const rr = r + s[0], cc = c + s[1];
+        if(!isInBoard(rr,cc)) continue;
+        const t = board[rr][cc];
+        if(!t || t.color !== color) moves.push({r:rr,c:cc});
+      }
+    }
+    if(p.type === 'b' || p.type === 'q' || p.type === 'r'){
+      const directions = [];
+      if(p.type === 'b' || p.type === 'q'){
+        directions.push([-1,-1],[-1,1],[1,-1],[1,1]);
+      }
+      if(p.type === 'r' || p.type === 'q'){
+        directions.push([-1,0],[1,0],[0,-1],[0,1]);
+      }
+      for(const d of directions){
+        let rr = r + d[0], cc = c + d[1];
+        while(isInBoard(rr,cc)){
+          const t = board[rr][cc];
+          if(!t) {
+            moves.push({r:rr,c:cc});
+          } else {
+            if(t.color !== color) moves.push({r:rr,c:cc});
+            break;
+          }
+          rr += d[0]; cc += d[1];
+        }
+      }
     }
 
+    if(p.type === 'k'){
+      for(let dr=-1;dr<=1;dr++) for(let dc=-1;dc<=1;dc++){
+        if(dr===0 && dc===0) continue;
+        const rr = r+dr, cc = c+dc;
+        if(isInBoard(rr,cc)){
+          const t = board[rr][cc];
+          if(!t || t.color !== color) moves.push({r:rr,c:cc});
+        }
+      }
+      if(!p.hasMoved && !isColorInCheck(color)){
+        const row = r;
+        if(board[row][c+1] === null && board[row][c+2] === null){
+          const rook = board[row][7];
+          if(rook && rook.type === 'r' && rook.color === color && !rook.hasMoved){
+            const pass1 = {r:row, c:c+1}, pass2 = {r:row, c:c+2};
+            if(!isSquareAttacked(pass1.r,pass1.c, color) && !isSquareAttacked(pass2.r,pass2.c, color)){
+              moves.push({r:row,c:c+2});
+            }
+          }
+        }
+        if(board[row][c-1] === null && board[row][c-2] === null && board[row][c-3] === null){
+          const rook = board[row][0];
+          if(rook && rook.type === 'r' && rook.color === color && !rook.hasMoved){
+            const pass1 = {r:row, c:c-1}, pass2 = {r:row, c:c-2};
+            if(!isSquareAttacked(pass1.r,pass1.c, color) && !isSquareAttacked(pass2.r,pass2.c, color)){
+              moves.push({r:row,c:c-2});
+            }
+          }
+        }
+      }
+    }
+    return moves;
+  }
+  function deepCopyBoard(b){
+    const nb = Array.from({length:8}, () => Array(8).fill(null));
+    for(let r=0;r<8;r++) for(let c=0;c<8;c++){
+      const p = b[r][c];
+      if(p) nb[r][c] = { type: p.type, color: p.color, hasMoved: p.hasMoved };
+    }
+    return nb;
+  }
+  function isColorInCheck(color){
+    return isColorInCheckOnBoard(board, color);
+  }
+  function isColorInCheckOnBoard(bd, color){
+    const kingPos = (() => {
+      for(let r=0;r<8;r++) for(let c=0;c<8;c++){
+        const p = bd[r][c];
+        if(p && p.type === 'k' && p.color === color) return {r,c};
+      }
+      return null;
+    })();
+    if(!kingPos) return false; 
+    return isSquareAttackedOnBoard(bd, kingPos.r, kingPos.c, color);
+  }
+  function checkColorInCheck(){
+    if(isColorInCheck('w')) return 'w';
+    if(isColorInCheck('b')) return 'b';
+    return null;
+  }
+  function isSquareAttacked(r,c,color){
+    return isSquareAttackedOnBoard(board, r, c, color);
+  }
+  function isSquareAttackedOnBoard(bd, r, c, color){
+    const enemy = (color === 'w') ? 'b' : 'w';
+    const pawnDir = (enemy === 'w') ? -1 : 1;
+    for(const dc of [-1,1]){
+      const rr = r + pawnDir, cc = c + dc;
+      if(isInBoard(rr,cc)){
+        const p = bd[rr][cc];
+        if(p && p.type === 'p' && p.color === enemy) return true;
+      }
+    }
+    const knightMoves = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+    for(const m of knightMoves){
+      const rr = r + m[0], cc = c + m[1];
+      if(isInBoard(rr,cc)){
+        const p = bd[rr][cc];
+        if(p && p.type === 'n' && p.color === enemy) return true;
+      }
+    }
+    const diagDirs = [[-1,-1],[-1,1],[1,-1],[1,1]];
+    for(const d of diagDirs){
+      let rr = r + d[0], cc = c + d[1];
+      while(isInBoard(rr,cc)){
+        const p = bd[rr][cc];
+        if(p){
+          if(p.color === enemy && (p.type === 'b' || p.type === 'q')) return true;
+          break;
+        }
+        rr += d[0]; cc += d[1];
+      }
+    }
+    const orthoDirs = [[-1,0],[1,0],[0,-1],[0,1]];
+    for(const d of orthoDirs){
+      let rr = r + d[0], cc = c + d[1];
+      while(isInBoard(rr,cc)){
+        const p = bd[rr][cc];
+        if(p){
+          if(p.color === enemy && (p.type === 'r' || p.type === 'q')) return true;
+          break;
+        }
+        rr += d[0]; cc += d[1];
+      }
+    }
+    for(let dr=-1;dr<=1;dr++) for(let dc=-1;dc<=1;dc++){
+      if(dr===0 && dc===0) continue;
+      const rr = r+dr, cc = c+dc;
+      if(isInBoard(rr,cc)){
+        const p = bd[rr][cc];
+        if(p && p.type === 'k' && p.color === enemy) return true;
+      }
+    }
+    return false;
+  }
+  function anyLegalMoves(color){
+    for(let r=0;r<8;r++) for(let c=0;c<8;c++){
+      const p = board[r][c];
+      if(p && p.color === color){
+        const moves = computeLegalMoves(r,c);
+        if(moves.length > 0) return true;
+      }
+    }
+    return false;
+  }
+  buildBoardDom();
+  resetGame();
+  resetBtn.addEventListener('click', ()=> {
+    if(confirm('Reset board to starting position?')) resetGame();
   });
-
-  $('body').contextmenu(function(e) {
-    e.preventDefault();
-  });
-
-});
+  window.chess = {
+    board, resetGame, computeLegalMoves, doMove, findKing
+  };
+})();
